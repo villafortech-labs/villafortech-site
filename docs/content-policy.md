@@ -40,10 +40,13 @@ This renewal preserves Spanish-first routing, the regional ambition and the adop
 - The SaliHub case study focuses on Roberto's PostgreSQL architecture, access-control, auditability, consent, and reporting work.
 - The Datalysis case study focuses on the forecasting pipeline components and data contracts Roberto contributed.
 - Thesis work becomes portfolio evidence only after its status and supporting artifacts are ready for public presentation.
+- The SYNTHCLP page covers the public research software and its invented example. Keep academic status, participant material, individual predictions, trained weights and clinical results outside this case study.
 
-## LinkedIn Featured flow
+## LinkedIn Featured and Projects
 
 Featured links open the English collection and case studies. Each page links to its Spanish counterpart. The case studies link to the code and the public evidence for their examples.
+
+The Projects section also includes [SYNTHCLP](https://www.villafortech.com/projects/synthclp/) and its [Spanish page](https://www.villafortech.com/es/projects/synthclp/). Its sixteen vector traces represent the ten and six phrases of the public worked example. The shapes are schematic and do not encode speech data.
 
 | Destination               | English                                                                                     | Spanish                                                                                  |
 | ------------------------- | ------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
@@ -54,6 +57,6 @@ Featured links open the English collection and case studies. Each page links to 
 
 EIV demonstrates simulated permissions with constructed cases. Its results depend on the interpretations supplied to the verifier. The Kubernetes evidence comes from a local cluster and synthetic traffic. The Fair-ML study uses Census income data and cannot validate hiring decisions.
 
-The four illustrations use the site's Manrope typeface and short labels in each language. The EIV diagram follows the three interpretations in its test case. The orange cube identifies one model version across three layers of the Kubernetes pipeline. Fair-ML plots the 101 score quantiles published for XGBoost on UCI Adult with seed 4. The band uses the recorded selective review thresholds, rounded to two decimals in the labels. Each case study links to its source below the illustration.
+The illustrations use the site's Manrope typeface and short labels in each language. The EIV diagram follows the three interpretations in its test case. The orange cube identifies one model version across three layers of the Kubernetes pipeline. Fair-ML plots the 101 score quantiles published for XGBoost on UCI Adult with seed 4. The band uses the recorded selective review thresholds, rounded to two decimals in the labels. Each case study links to its source below the illustration.
 
 Keep the 1200 × 630 sharing images and 640 × 336 small versions together. Map them by project slug in `src/data/project-artwork.ts`. The collection displays the three prints as a single SVG beside its heading. Its social preview adds the heading in the language of the page. The site validator checks the illustrations, metadata and localized descriptions. Existing image URLs remain available for older shares.

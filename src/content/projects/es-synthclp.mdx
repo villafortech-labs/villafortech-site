@@ -1,0 +1,56 @@
+---
+title: '¿Ayuda la conversión de voz a estimar la hipernasalidad?'
+shortTitle: 'SYNTHCLP · Conversión de voz e hipernasalidad'
+slug: 'es-synthclp'
+translationKey: 'synthclp'
+locale: 'es'
+date: '2026-12-20'
+projectPeriod: '2026'
+summary: 'En SYNTHCLP investigamos cómo estimar el grado de hipernasalidad en niños con fisura labiopalatina. Evaluamos si entrenar al modelo con frases adicionales generadas por conversión de voz mejora sus estimaciones para nuevos hablantes.'
+tags: ['Procesamiento del habla', 'Conversión de voz', 'Evaluación de modelos']
+role: 'Investigador'
+stack: ['Python', 'Piper', 'Seed-VC']
+featuredOrder: 1.5
+evidence: 'public'
+disclosure: 'El ejemplo público usa valores ficticios. El software no se ha validado para el diagnóstico clínico.'
+links:
+  github: 'https://github.com/VillaforTech/SYNTHCLP-research'
+  reproduce: 'https://github.com/VillaforTech/SYNTHCLP-research/blob/d770a0b8dad427b51f6ef893eaa213dd6e088d3c/docs/es.md'
+---
+
+import CaseTrace from '../../components/CaseTrace.astro';
+
+Dieciséis frases de un mismo niño siguen siendo una sola voz. Si usamos algunas para entrenar el modelo y las demás para evaluarlo, el modelo puede reconocer rasgos que ya ha escuchado. Así es difícil saber cómo responderá ante otro niño.
+
+## Separar las voces de prueba
+
+[Separamos los datos por hablante](https://github.com/VillaforTech/SYNTHCLP-research/blob/d770a0b8dad427b51f6ef893eaa213dd6e088d3c/docs/es.md) antes de crear nuevos ejemplos. Cada grabación, copia y conversión permanece en el mismo grupo que la persona cuya voz utiliza. En el experimento principal evaluamos todos los modelos con las mismas 16 frases originales de cada hablante que reservamos para la prueba.
+
+Solo cambia el material de entrenamiento. Partimos de los originales y comparamos dos formas de añadir cuatro ejemplos por frase. En una repetimos la grabación exacta. En la otra usamos conversión de voz para generar nuevos enunciados. Al igualar la cantidad de ejemplos, podemos estudiar qué aporta el habla nueva frente a la repetición.
+
+## ¿Cómo pueden seis frases pesar más que diez?
+
+En el [cuaderno público](https://github.com/VillaforTech/SYNTHCLP-research/blob/d770a0b8dad427b51f6ef893eaa213dd6e088d3c/notebooks/phrase_to_participant.ipynb), cada frase recibe cuatro probabilidades, una por cada grado del 0 al 3. Este ejemplo usa valores ficticios para mostrar qué cambia cuando conservamos las probabilidades en lugar de contar votos.
+
+<CaseTrace
+  label="Sigue las 16 frases de la ilustración."
+  steps={[
+    {
+      title: 'Diez frases favorecen por poco al grado 1',
+      detail:
+        'En cada una, el modelo asigna un 47 % al grado 1 y un 45 % al grado 2. Si contáramos votos, el grado 1 ganaría las diez frases por una diferencia de apenas dos puntos porcentuales.',
+    },
+    {
+      title: 'Seis frases favorecen con claridad al grado 2',
+      detail:
+        'En cada una de las seis frases restantes, el grado 2 recibe un 85 % y el grado 1, un 7 %. Por mayoría de votos ganaría el grado 1, diez a seis.',
+    },
+    {
+      title: 'Una predicción por hablante',
+      detail:
+        'Al promediar las probabilidades de las 16 frases, el grado 1 obtiene un 32 % y el grado 2, un 60 %. Los grados 0 y 3 reciben un 4 % cada uno. El modelo elige el grado 2.',
+    },
+  ]}
+/>
+
+El ejemplo explica cómo se combinan las predicciones de cada frase. Para saber si la conversión de voz ayuda, debemos comparar las condiciones de entrenamiento en personas cuyas voces el modelo nunca ha escuchado.

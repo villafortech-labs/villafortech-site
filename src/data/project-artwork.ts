@@ -51,6 +51,23 @@ const illustrations: Record<string, ProjectIllustration> = {
       sourceLabel: 'Ver el registro de validación',
     },
   },
+  synthclp: {
+    file: 'synthclp-voice',
+    source:
+      'https://github.com/VillaforTech/SYNTHCLP-research/blob/d770a0b8dad427b51f6ef893eaa213dd6e088d3c/notebooks/phrase_to_participant.ipynb',
+    en: {
+      alt: 'SYNTHCLP voice conversion. Ten cream lines and six orange lines represent the two groups of phrases in a fictional example.',
+      caption:
+        'In this example, ten phrases lean toward grade\u00a01 and six strongly favor grade\u00a02.',
+      sourceLabel: 'Open the notebook',
+    },
+    es: {
+      alt: 'Conversión de voz en SYNTHCLP. Diez líneas de color crema y seis naranjas representan los dos grupos de frases de un ejemplo ficticio.',
+      caption:
+        'En el ejemplo, diez frases favorecen por poco al grado\u00a01 y seis favorecen con claridad al grado\u00a02.',
+      sourceLabel: 'Ver el cuaderno',
+    },
+  },
   'fairness-aware-candidate-pre-screening': {
     file: 'fair-ml-thresholds',
     source:

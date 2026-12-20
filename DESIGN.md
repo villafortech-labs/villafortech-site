@@ -10,7 +10,7 @@ Locally hosted Manrope carries both large display type and reading. Cool offwhit
 
 ## Engineering projects
 
-The collection and three public case studies pair Manrope labels with original technical illustrations. The envelope follows one permission check, a single orange cube identifies the same model across three layers, and the Fair-ML curve traces the measured distribution of model scores. The collection repeats those illustrations as three overlapping prints.
+The collection and public case studies pair Manrope labels with original technical illustrations. The envelope follows one permission check, a single orange cube identifies the same model across three layers, and the Fair-ML curve traces the measured distribution of model scores. The collection repeats those illustrations as three overlapping prints. The sixteen lines in SYNTHCLP illustrate the two groups of phrases in the public notebook using schematic curves.
 
 Keep the full composition visible at a 1200 × 630 ratio. Typeset the labels separately in English and Spanish. Keep symbols legible in a 232-pixel preview and put longer explanations and source links in the case study caption. On narrow screens the introduction comes first. Native disclosures let readers check individual decisions and trace a prediction.
 

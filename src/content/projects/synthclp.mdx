@@ -1,0 +1,54 @@
+---
+title: 'Can voice conversion help a model estimate hypernasality?'
+shortTitle: 'SYNTHCLP · Voice conversion and hypernasality'
+slug: 'synthclp'
+date: '2026-12-20'
+projectPeriod: '2026'
+summary: 'In SYNTHCLP, we study how to estimate the degree of hypernasality in children with cleft lip and palate. We test whether training on additional phrases generated through voice conversion improves estimates for new speakers.'
+tags: ['Speech processing', 'Voice conversion', 'Model evaluation']
+role: 'Researcher'
+stack: ['Python', 'Piper', 'Seed-VC']
+featuredOrder: 1.5
+evidence: 'public'
+disclosure: 'The public example uses invented values. The software has not been validated for clinical diagnosis.'
+links:
+  github: 'https://github.com/VillaforTech/SYNTHCLP-research'
+  reproduce: 'https://github.com/VillaforTech/SYNTHCLP-research/blob/d770a0b8dad427b51f6ef893eaa213dd6e088d3c/docs/reproduction.md'
+---
+
+import CaseTrace from '../../components/CaseTrace.astro';
+
+Sixteen phrases from one child still represent one voice. If some of those phrases appear in training and the rest in testing, a model can use cues it has already heard. That makes it hard to tell how well it will work for another child.
+
+## Keep the test voices separate
+
+We [split the data by speaker](https://github.com/VillaforTech/SYNTHCLP-research/blob/d770a0b8dad427b51f6ef893eaa213dd6e088d3c/docs/methods.md) before creating any new examples. Each recording, copy and conversion stays with the person whose voice it uses. In the main experiment, every model is tested on the same 16 original phrases from each held-out speaker.
+
+Only the training material changes. We start with the originals, then compare two ways to add four examples per phrase. One repeats the recording exactly. The other uses voice conversion to produce new utterances. Both sets have the same number of examples, so we can ask what the new speech adds beyond repetition.
+
+## How can six phrases outweigh ten?
+
+In the [public notebook](https://github.com/VillaforTech/SYNTHCLP-research/blob/d770a0b8dad427b51f6ef893eaa213dd6e088d3c/notebooks/phrase_to_participant.ipynb), each phrase gets four probabilities, one for each grade from 0 to 3. The following example uses invented values to show what changes when we keep the probabilities instead of counting votes.
+
+<CaseTrace
+  label="Follow the 16 phrases in the illustration."
+  steps={[
+    {
+      title: 'Ten phrases narrowly favor grade 1',
+      detail:
+        'For each of these phrases, the model assigns 47% to grade 1 and 45% to grade 2. A vote gives grade 1 all ten phrases, even though the gap is only two percentage points.',
+    },
+    {
+      title: 'Six phrases strongly favor grade 2',
+      detail:
+        'For each remaining phrase, grade 2 receives 85% and grade 1 receives 7%. Counting votes would give grade 1 a ten-to-six win.',
+    },
+    {
+      title: 'One prediction for the speaker',
+      detail:
+        'Averaged across all 16 phrases, the probabilities are 32% for grade 1 and 60% for grade 2. Grades 0 and 3 each receive 4%. The model selects grade 2.',
+    },
+  ]}
+/>
+
+This example explains how the phrase-level predictions are combined. To find out whether voice conversion helps, we have to compare the training conditions on people the model has never heard.

@@ -271,6 +271,7 @@ function validateProjectCovers(pages) {
     '/projects/',
     '/projects/eiv/',
     '/projects/kubernetes-mlops-platform/',
+    '/projects/synthclp/',
     '/projects/fairness-aware-candidate-pre-screening/',
   ];
   const seen = new Set();
