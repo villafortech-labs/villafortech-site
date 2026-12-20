@@ -1,0 +1,67 @@
+---
+title: '¿Qué modelo generó esta predicción?'
+shortTitle: 'MLOps en Kubernetes · Rastrear una predicción'
+slug: 'es-kubernetes-mlops-platform'
+translationKey: 'kubernetes-mlops-platform'
+locale: 'es'
+date: '2026-12-20'
+projectPeriod: '2026'
+summary: 'Construí un pipeline de MLOps en Kubernetes para verificar que el modelo que respondía a cada solicitud fuera el que superó la validación. Cada predicción incluye el identificador de la ejecución que entrenó el modelo.'
+tags: ['Kubernetes', 'Kubeflow', 'MLflow', 'KServe']
+role: 'Desarrollador de la plataforma'
+stack:
+  [
+    'Kubernetes',
+    'Kubeflow Pipelines',
+    'MLflow',
+    'KServe',
+    'Evidently',
+    'Prometheus',
+    'Grafana',
+  ]
+featuredOrder: 0
+evidence: 'public'
+links:
+  github: 'https://github.com/VillaforTech/kubernetes-mlops-platform'
+  reproduce: 'https://github.com/VillaforTech/kubernetes-mlops-platform/blob/5633db30604b8e766ccfc90f57d382f5f1acadd0/docs/operations.md'
+disclosure: 'Probé la plataforma en un clúster local de Kubernetes con el conjunto de datos Iris y tráfico sintético.'
+---
+
+import CaseTrace from '../../components/CaseTrace.astro';
+
+Dejé que el servicio redujera a cero el número de réplicas. Después envié una solicitud más. Que el modelo acertara la especie de la flor me decía muy poco. Dos versiones podían dar la misma respuesta. Necesitaba saber cuál de las dos había respondido.
+
+## Rastrear una predicción hasta su entrenamiento
+
+Elegí Iris porque trabajar con un conjunto de datos pequeño y conocido me permitía concentrarme en la conexión entre sistemas. Entrené un modelo de regresión logística con 112 ejemplos y reservé 38 para evaluarlo. El modelo acertó en 35 de esos 38 casos. El pipeline usaba ese resultado para evaluar el modelo. Para identificarlo necesitaba el ID de la ejecución.
+
+<CaseTrace
+  label="Sigue el recorrido de la predicción en sentido inverso."
+  steps={[
+    {
+      title: 'KServe · ¿Qué versión respondió?',
+      detail:
+        'El contenedor carga los archivos del modelo de la ejecución seleccionada. La API devuelve su identificador junto con la clase predicha. Así puedo contrastar la respuesta con la versión que elegí.',
+    },
+    {
+      title: 'MLflow · ¿De dónde salió esa versión?',
+      detail:
+        'El identificador lleva al modelo guardado, los parámetros de entrenamiento, la huella del conjunto de datos, la revisión del código y el resultado de la evaluación. Puedo consultar el registro incluso cuando el contenedor ya no existe.',
+    },
+    {
+      title: 'Kubeflow · ¿Por qué superó la validación?',
+      detail:
+        'Una etapa ajusta el escalador y el clasificador solo con los datos de entrenamiento. Otra compara la tasa de aciertos con el mínimo configurado. Si la ejecución queda por debajo de ese valor, no puede avanzar.',
+    },
+  ]}
+/>
+
+## La primera solicitud después del reinicio
+
+Seleccioné una ejecución que superó el control de calidad y verifiqué el identificador en la respuesta. Cuando el servicio llegó a cero réplicas, la siguiente solicitud puso en marcha una nueva. Devolvió la predicción esperada con el mismo ID de MLflow.
+
+El identificador del [registro público de la prueba](https://github.com/VillaforTech/kubernetes-mlops-platform/blob/5633db30604b8e766ccfc90f57d382f5f1acadd0/docs/evidence/2026-09-16.json) es `3830cfbc17af4b16983be8c4c23894cb`. Ese dato conecta el resultado del entrenamiento con el servicio que probé, incluso después de que desapareciera el contenedor que respondió a la solicitud original.
+
+También probé qué pasaba al modificar los datos de entrada. Aumenté deliberadamente en 1,5 cm la longitud del sépalo y guardé la comparación en Evidently. Así pude examinar ese cambio de forma reproducible, independientemente de la versión del modelo en uso.
+
+[Consultar el registro de validación y los límites de la prueba local](https://github.com/VillaforTech/kubernetes-mlops-platform/blob/5633db30604b8e766ccfc90f57d382f5f1acadd0/docs/validation.md).

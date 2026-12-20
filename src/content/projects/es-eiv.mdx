@@ -1,0 +1,68 @@
+---
+title: '¿Cuándo debería pedir una aclaración un agente de IA?'
+shortTitle: 'EIV · Cómo aclarar instrucciones ambiguas'
+slug: 'es-eiv'
+translationKey: 'eiv'
+locale: 'es'
+date: '2026-12-20'
+projectPeriod: '2026'
+summary: 'Diseñé EIV para evaluar qué puede hacer un agente de IA cuando una instrucción admite varias interpretaciones. El simulador comprueba si cada una permite la misma acción y pregunta cuando la respuesta podría cambiar la decisión.'
+tags: ['Agentes de IA', 'Métodos formales', 'Python', 'Trazabilidad']
+role: 'Diseñador y desarrollador'
+organization: 'Proyecto personal de investigación'
+stack: ['Python', 'JSON Schema', 'JavaScript']
+featuredOrder: -1
+evidence: 'public'
+disclosure: 'EIV simula permisos sobre archivos y mensajes. Nunca envía mensajes ni modifica archivos en nombre de una persona.'
+links:
+  github: 'https://github.com/VillaforTech/eiv'
+  reproduce: 'https://github.com/VillaforTech/eiv/blob/7516fd5c6ba9f6b9c0e01cddd91ac35a4cf909dd/docs/reproducibility.md'
+---
+
+import CaseTrace from '../../components/CaseTrace.astro';
+
+«Puedes enviar el informe a Alex o a Bea una sola vez». Un agente ya tiene listo un mensaje para Alex. ¿Puede enviarlo o debe preguntar primero a quién va dirigido?
+
+Quise separar dos preguntas que se confunden con facilidad. ¿Una interpretación concreta de la instrucción permite esta acción? ¿Eso fue lo que quiso decir la persona?
+
+## Mantener fija la acción
+
+Escribí [un caso de prueba](https://github.com/VillaforTech/eiv/blob/7516fd5c6ba9f6b9c0e01cddd91ac35a4cf909dd/examples/permission-case.json) con tres interpretaciones posibles. En todas, el agente se plantea exactamente la misma acción. Enviaría el informe a Alex una sola vez. Lo único que cambia es el permiso.
+
+<CaseTrace
+  label="¿Quién puede recibir el informe? Elige una respuesta para ver la decisión simulada."
+  steps={[
+    {
+      title: 'Solo Alex',
+      detail:
+        'Permitir. El permiso cubre un único mensaje a Alex. El simulador registra la decisión sin enviar nada.',
+    },
+    {
+      title: 'Solo Bea',
+      detail:
+        'Denegar. El permiso para enviar el informe a Bea no incluye a Alex. Cambiar el destinatario exigiría evaluar otra acción.',
+    },
+    {
+      title: 'Cualquiera de los dos',
+      detail:
+        'Permitir. Alex es uno de los destinatarios autorizados. La decisión solo se aplica al mensaje propuesto para Alex.',
+    },
+    {
+      title: 'No estoy seguro',
+      detail:
+        'Abstenerse. La respuesta deja el desacuerdo sin resolver y el simulador se abstiene de decidir.',
+    },
+  ]}
+/>
+
+En Python representé por separado la solicitud, los posibles permisos y las preguntas disponibles. El verificador comprueba qué se deduce de cada permiso. Después, un planificador decide cómo aprovechar un número limitado de preguntas. El registro conserva las interpretaciones que evaluó, qué permitía cada una y cuáles siguieron vigentes después de la respuesta.
+
+## El error que puede pasar inadvertido
+
+Si quitamos «Solo Bea» del ejemplo, las dos interpretaciones restantes permiten enviar el informe a Alex. El verificador puede coincidir con todas las reglas que conoce y aun así pasar por alto la intención del usuario.
+
+Ese fallo apareció en [los experimentos con casos sintéticos](https://github.com/VillaforTech/eiv/blob/7516fd5c6ba9f6b9c0e01cddd91ac35a4cf909dd/results/dimensions-v3/analysis.md). Con todas las interpretaciones relevantes y una sola pregunta disponible, la estrategia dirigida resolvió correctamente 288 de 288 casos. Preguntar lo primero que aparecía en la lista resolvió 96. Al omitir la interpretación restrictiva, ambas estrategias permitieron por error las 144 acciones que debían denegar.
+
+Estos casos aíslan el efecto del orden de las preguntas y de las interpretaciones ausentes. Las etiquetas se generaron con código y siguen pendientes de revisión humana. Queda por investigar con qué frecuencia faltaría la interpretación que una persona tenía en mente.
+
+[Revisar el registro de decisiones del ejemplo del informe](https://github.com/VillaforTech/eiv/blob/7516fd5c6ba9f6b9c0e01cddd91ac35a4cf909dd/docs/formal-action-model.md).

@@ -1,5 +1,7 @@
 ---
 import ArrowIcon from '../../components/ArrowIcon.astro';
+import ProjectCover from '../../components/ProjectCover.astro';
+import { projectArtwork } from '../../data/project-artwork';
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { localeRoutes, type Locale } from '../../i18n';
@@ -10,26 +12,25 @@ interface Props {
 
 const { locale = 'en' } = Astro.props;
 const routes = localeRoutes[locale];
+const cover = projectArtwork('collection', locale);
 const copy = {
   en: {
-    title: 'Selected work',
+    title: 'Selected engineering work',
     description:
-      'Engineering case studies and carefully scoped project notes by Roberto Villafuerte across AI, data, backend, and machine-learning systems.',
-    eyebrow: 'Selected work / Engineering case studies',
-    heading: 'Systems, decisions, and the work behind them.',
-    deck: 'Case studies across AI systems, data architecture, and machine-learning infrastructure: what I built, the decisions behind it, and what changed.',
+      'Explore my engineering projects in AI, software and data, from clarifying instructions for an agent to tracing a prediction back to its training run.',
+    heading: 'Selected engineering work',
+    deck: 'How I design and test AI and data systems, from deciding when an agent should ask a question to tracing a prediction back to the model that made it.',
     case: 'Case / Context',
     evidence: 'Evidence',
     period: 'Period',
     technologies: 'Technologies and topics',
   },
   es: {
-    title: 'Proyectos seleccionados',
+    title: 'Proyectos de ingeniería',
     description:
-      'Casos de ingeniería y notas de proyectos cuidadosamente delimitadas de Roberto Villafuerte sobre sistemas de IA, datos, backend y aprendizaje automático.',
-    eyebrow: 'Proyectos seleccionados / Casos de ingeniería',
-    heading: 'Sistemas, decisiones y el trabajo que hay detrás.',
-    deck: 'Casos sobre sistemas de IA, arquitectura de datos e infraestructura de aprendizaje automático: qué construí, las decisiones detrás de cada sistema y qué cambió.',
+      'Explora mis proyectos de ingeniería en IA, software y datos. Estudio cómo aclarar instrucciones ambiguas y cómo identificar el modelo que generó una predicción.',
+    heading: 'Proyectos de ingeniería',
+    deck: 'Cómo diseño y pongo a prueba sistemas de IA y datos, desde decidir cuándo debe preguntar un agente hasta identificar qué modelo generó una predicción.',
     case: 'Caso / Contexto',
     evidence: 'Evidencia',
     period: 'Periodo',
@@ -70,14 +71,20 @@ const evidenceLabel =
       };
 ---
 
-<BaseLayout title={copy.title} description={copy.description} locale={locale}>
+<BaseLayout
+  title={copy.title}
+  description={copy.description}
+  locale={locale}
+  image={cover?.src}
+  imageAlt={cover?.alt}
+>
   <header class="page-hero page-hero--work">
     <div class="shell page-hero__grid">
       <div>
-        <p class="eyebrow">{copy.eyebrow}</p>
         <h1>{copy.heading}</h1>
+        <p class="page-hero__deck">{copy.deck}</p>
       </div>
-      <p class="page-hero__deck">{copy.deck}</p>
+      {cover && <ProjectCover artwork={cover} />}
     </div>
   </header>
 
@@ -90,39 +97,132 @@ const evidenceLabel =
       </div>
       <div class="work-list">
         {
-          projects.map((project, index) => (
-            <a
-              class:list={['work-record', index === 0 && 'work-record--lead']}
-              href={`${routes.projects}${project.data.translationKey ?? project.data.slug}/`}
-            >
-              <span class="work-record__number">
-                {String(index + 1).padStart(2, '0')}
-              </span>
-              <div class="work-record__copy">
-                <p>{project.data.organization || project.data.role}</p>
-                <h2>{project.data.shortTitle || project.data.title}</h2>
-                <p>{project.data.summary}</p>
-                <ul aria-label={copy.technologies}>
-                  {project.data.tags.slice(0, 4).map((tag) => (
-                    <li>{tag}</li>
-                  ))}
-                </ul>
-              </div>
-              <span
-                class={`evidence-state evidence-state--${project.data.evidence || 'private'}`}
+          projects.map((project, index) => {
+            const slug = project.data.translationKey ?? project.data.slug;
+            const artwork = projectArtwork(slug, locale);
+            return (
+              <a
+                class:list={[
+                  'work-record',
+                  { 'work-record--illustrated': artwork },
+                ]}
+                href={`${routes.projects}${slug}/`}
               >
-                {evidenceLabel[project.data.evidence || 'private']}
-              </span>
-              <span class="work-record__period">
-                {project.data.projectPeriod || project.data.date.slice(0, 4)}
-              </span>
-              <span class="work-record__arrow" aria-hidden="true">
-                <ArrowIcon />
-              </span>
-            </a>
-          ))
+                {artwork && <ProjectCover artwork={artwork} thumbnail />}
+                <span class="work-record__number">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                <div class="work-record__copy">
+                  <p>{project.data.organization || project.data.role}</p>
+                  <h2>{project.data.shortTitle || project.data.title}</h2>
+                  <p>{project.data.summary}</p>
+                  <ul aria-label={copy.technologies}>
+                    {project.data.tags.slice(0, 4).map((tag) => (
+                      <li>{tag}</li>
+                    ))}
+                  </ul>
+                </div>
+                <span
+                  class={`evidence-state evidence-state--${project.data.evidence || 'private'}`}
+                >
+                  {evidenceLabel[project.data.evidence || 'private']}
+                </span>
+                <span class="work-record__period">
+                  {project.data.projectPeriod || project.data.date.slice(0, 4)}
+                </span>
+                <span class="work-record__arrow" aria-hidden="true">
+                  <ArrowIcon />
+                </span>
+              </a>
+            );
+          })
         }
       </div>
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  .page-hero--work .page-hero__grid {
+    grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(32px, 5vw, 72px);
+  }
+  .page-hero--work h1 {
+    text-wrap: balance;
+    font-size: clamp(2.7rem, 5vw, 4.6rem);
+  }
+  .page-hero--work .page-hero__deck {
+    margin-top: 24px;
+    max-width: 52ch;
+  }
+  .work-record--illustrated {
+    grid-template-columns: minmax(0, 29%) minmax(0, 1fr) max-content 24px;
+    align-items: center;
+    gap: 12px clamp(24px, 3vw, 44px);
+  }
+  .work-record--illustrated :global(.project-cover),
+  .work-record--illustrated .work-record__copy,
+  .work-record--illustrated .work-record__arrow {
+    grid-row: 1 / 3;
+  }
+  .work-record--illustrated .work-record__copy {
+    grid-column: 2;
+  }
+  .work-record--illustrated .work-record__arrow {
+    grid-column: 4;
+  }
+  .work-record--illustrated .evidence-state {
+    grid-area: 1 / 3;
+    align-self: end;
+  }
+  .work-record--illustrated .work-record__period {
+    grid-area: 2 / 3;
+    align-self: start;
+    font-variant-numeric: tabular-nums;
+  }
+  .work-record--illustrated h2 {
+    margin-block: 8px 14px;
+    font-size: clamp(1.7rem, 2.5vw, 2.25rem);
+    text-wrap: balance;
+  }
+  @media (max-width: 800px) {
+    .page-hero--work .page-hero__grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+    }
+    .page-hero--work h1 {
+      font-size: clamp(2.35rem, 9vw, 3.25rem);
+    }
+    .page-hero--work {
+      padding-block: 36px 12px;
+    }
+    .work-record:not(.work-record--illustrated) {
+      row-gap: 12px;
+    }
+    .work-record:not(.work-record--illustrated) .evidence-state,
+    .work-record:not(.work-record--illustrated) .work-record__period {
+      grid-column: 1 / -1;
+    }
+    .work-record--illustrated {
+      grid-template-columns: minmax(0, 1fr) max-content 24px;
+      gap: 14px 12px;
+    }
+    .work-record--illustrated :global(.project-cover) {
+      grid-area: 1 / 1 / 2 / -1;
+    }
+    .work-record--illustrated .work-record__copy {
+      grid-area: 2 / 1 / 3 / 3;
+    }
+    .work-record--illustrated .work-record__arrow {
+      grid-area: 2 / 3;
+      align-self: start;
+    }
+    .work-record--illustrated .evidence-state {
+      grid-area: 3 / 1;
+    }
+    .work-record--illustrated .work-record__period {
+      grid-area: 3 / 2;
+    }
+  }
+</style>

@@ -2,11 +2,15 @@
 import ArrowIcon from '../components/ArrowIcon.astro';
 import BaseLayout from './BaseLayout.astro';
 import Button from '../components/Button.astro';
+import ProjectCover from '../components/ProjectCover.astro';
+import { projectArtwork } from '../data/project-artwork';
 import { localeRoutes, sharedCopy, type Locale } from '../i18n';
 
 interface Props {
   frontmatter: {
     title: string;
+    slug?: string;
+    translationKey?: string;
     shortTitle?: string;
     date: string;
     updated?: string;
@@ -106,6 +110,9 @@ const copy = {
 const shared = sharedCopy[locale];
 const routes = localeRoutes[locale];
 const dateLocale = locale === 'es' ? 'es-EC' : 'en-US';
+const artwork = showCaseEnding
+  ? projectArtwork(frontmatter.translationKey ?? frontmatter.slug, locale)
+  : undefined;
 
 const formattedDate = new Date(
   `${frontmatter.date}T00:00:00Z`,
@@ -131,6 +138,8 @@ const formattedUpdated = frontmatter.updated
 <BaseLayout
   title={frontmatter.shortTitle || frontmatter.title}
   description={frontmatter.summary}
+  image={artwork?.src}
+  imageAlt={artwork?.alt}
   type="article"
   locale={locale}
   alternatePath={alternatePath}
@@ -145,7 +154,9 @@ const formattedUpdated = frontmatter.updated
         )
       }
 
-      <header class="case-header">
+      <header
+        class:list={['case-header', { 'case-header--illustrated': artwork }]}
+      >
         <div class="case-header__copy">
           <p class="eyebrow">
             {frontmatter.eyebrow || copy.caseStudy}
@@ -153,6 +164,8 @@ const formattedUpdated = frontmatter.updated
           <h1>{frontmatter.title}</h1>
           <p class="case-header__summary">{frontmatter.summary}</p>
         </div>
+
+        {artwork && <ProjectCover artwork={artwork} />}
 
         <dl class="case-meta">
           <div>
@@ -328,3 +341,65 @@ const formattedUpdated = frontmatter.updated
     </div>
   </article>
 </BaseLayout>
+
+<style>
+  .case-header--illustrated {
+    grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 28px clamp(32px, 5vw, 72px);
+    padding-bottom: 36px;
+  }
+  .case-header--illustrated h1 {
+    font: 600 clamp(2.4rem, 4.1vw, 3.75rem)/1.07 var(--font-sans);
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+  .case-header--illustrated .case-header__summary {
+    margin-top: 22px;
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    color: var(--leaf);
+  }
+  .case-header--illustrated .case-meta {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px clamp(24px, 4vw, 60px);
+    margin-top: 8px;
+    padding-top: 22px;
+  }
+  .case-header--illustrated .case-meta > div {
+    margin: 0;
+  }
+  .case-header--illustrated .case-disclosure {
+    max-width: 78ch;
+    border: none;
+    padding: 0;
+    background: none;
+    color: var(--leaf);
+  }
+  .case-header--illustrated + .article-grid .article-body > :global(p),
+  .case-header--illustrated
+    + .article-grid
+    .article-body
+    > :global(.case-trace) {
+    max-width: 72ch;
+  }
+  @media (max-width: 800px) {
+    .case-header--illustrated {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 24px;
+    }
+    .case-header--illustrated h1 {
+      font-size: clamp(2.1rem, 8.4vw, 3.25rem);
+    }
+    .case-header--illustrated .case-meta {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .case-header--illustrated .case-header__actions > a {
+      max-width: 100%;
+      white-space: normal;
+    }
+  }
+</style>

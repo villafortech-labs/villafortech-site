@@ -264,6 +264,83 @@ function validateSeo(page) {
   page.alternates = parseAlternates(page);
 }
 
+// Social crawlers read the initial HTML. The shared image must match the
+// visible cover even when scripts are disabled or the locale changes.
+function validateProjectCovers(pages) {
+  const routes = [
+    '/projects/',
+    '/projects/eiv/',
+    '/projects/kubernetes-mlops-platform/',
+    '/projects/fairness-aware-candidate-pre-screening/',
+  ];
+  const seen = new Set();
+  for (const route of routes) {
+    let english;
+    for (const prefix of ['', '/es']) {
+      const path = prefix + route;
+      const page = pages.find((item) => item.route === path);
+      if (!page) {
+        report(path, 'project cover', 'missing featured page');
+        continue;
+      }
+      const meta = (key) =>
+        oneTag(
+          page,
+          key,
+          page.metaTags.filter(
+            ({ attributes: a }) => (a.get('name') ?? a.get('property')) === key,
+          ),
+          'project cover',
+        )?.attributes.get('content');
+      const image = meta('og:image');
+      const alt = meta('og:image:alt');
+      const cover = tags(page.html, 'img').find(({ attributes: a }) =>
+        a.get('class')?.split(/\s+/).includes('project-cover'),
+      )?.attributes;
+      const src = cover?.get('src');
+      if (
+        !src?.startsWith('/images/featured/') ||
+        !existsSync(join(distRoot, src)) ||
+        canonicalHref(src) !== image ||
+        image !== meta('twitter:image')
+      ) {
+        report(
+          page.file,
+          'project cover',
+          'missing or inconsistent page, Open Graph and Twitter image',
+        );
+      }
+      if (
+        !alt ||
+        alt !== cover?.get('alt') ||
+        alt !== meta('twitter:image:alt')
+      ) {
+        report(
+          page.file,
+          'project cover',
+          'missing or inconsistent alternative text',
+        );
+      }
+      if (!prefix) {
+        if (seen.has(image))
+          report(
+            page.file,
+            'project cover',
+            'preview is shared with another project',
+          );
+        seen.add(image);
+        english = { image, alt };
+      } else if (english?.image !== image || english?.alt === alt) {
+        report(
+          page.file,
+          'project cover',
+          'use the same artwork with localized alternative text',
+        );
+      }
+    }
+  }
+}
+
 function candidateOutputPaths(pathname) {
   let decoded;
   try {
@@ -666,6 +743,7 @@ for (const canonical of new Set(canonicalDuplicates)) {
 }
 
 for (const page of pages) validateReferences(page);
+validateProjectCovers(pages);
 
 const indexablePages = pages.filter((page) => !page.noIndex && !page.notFound);
 validateHreflang(indexablePages);

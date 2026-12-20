@@ -1,0 +1,65 @@
+---
+title: 'Which model made this prediction?'
+shortTitle: 'Kubernetes MLOps · Tracing a prediction'
+slug: 'kubernetes-mlops-platform'
+date: '2026-12-20'
+projectPeriod: '2026'
+summary: 'I built an MLOps pipeline on Kubernetes to verify that the model answering a request was the one that passed validation. Every prediction includes the ID of the training run that produced the model.'
+tags: ['Kubernetes', 'Kubeflow', 'MLflow', 'KServe']
+role: 'Platform developer'
+stack:
+  [
+    'Kubernetes',
+    'Kubeflow Pipelines',
+    'MLflow',
+    'KServe',
+    'Evidently',
+    'Prometheus',
+    'Grafana',
+  ]
+featuredOrder: 0
+evidence: 'public'
+links:
+  github: 'https://github.com/VillaforTech/kubernetes-mlops-platform'
+  reproduce: 'https://github.com/VillaforTech/kubernetes-mlops-platform/blob/5633db30604b8e766ccfc90f57d382f5f1acadd0/docs/operations.md'
+disclosure: 'I tested the platform on a local Kubernetes cluster with the Iris dataset and synthetic traffic.'
+---
+
+import CaseTrace from '../../components/CaseTrace.astro';
+
+I let the service scale down to zero replicas. Then I sent one more request. A correct flower classification would tell me very little on its own. Two versions of a model could easily predict the same species. I needed a way to tell which one had answered.
+
+## Follow a prediction back to training
+
+I used Iris because a small, familiar dataset let me concentrate on the handoff between systems. I trained a logistic regression model on 112 examples and kept 38 aside for evaluation. The model classified 35 of those 38 correctly. That score was one input to the pipeline. To identify the model, I needed the run ID.
+
+<CaseTrace
+  label="Trace the recorded prediction in reverse."
+  steps={[
+    {
+      title: 'KServe · Which version answered?',
+      detail:
+        'The serving container loads the model files for the selected run. The prediction API returns that run ID with the predicted class, so I can check the response against the version I selected.',
+    },
+    {
+      title: 'MLflow · Where did that version come from?',
+      detail:
+        'The ID leads to the saved model, the training parameters, the dataset fingerprint, the source revision and the evaluation score. I can inspect the record even after the serving container disappears.',
+    },
+    {
+      title: 'Kubeflow · Why was it eligible?',
+      detail:
+        'A training step fits the scaler and classifier on training rows only. A separate step compares the evaluation score with the configured minimum. A run that falls below it cannot advance.',
+    },
+  ]}
+/>
+
+## The first request after a restart
+
+I selected a run that passed the quality check and verified the ID in the response. After the service scaled to zero, the next request started a new replica. It returned the expected prediction with the same MLflow run ID.
+
+The identifier in the [public run record](https://github.com/VillaforTech/kubernetes-mlops-platform/blob/5633db30604b8e766ccfc90f57d382f5f1acadd0/docs/evidence/2026-09-16.json) is `3830cfbc17af4b16983be8c4c23894cb`. It connects the training result to the service I tested, even though the container that served the original request was gone.
+
+I also tested a different failure mode. I deliberately shifted sepal length by 1.5 cm and stored the comparison in Evidently. This gave me a repeatable way to examine a change in the inputs independently of which model was running.
+
+[Read the validation record and the limits of the local test](https://github.com/VillaforTech/kubernetes-mlops-platform/blob/5633db30604b8e766ccfc90f57d382f5f1acadd0/docs/validation.md).

@@ -19,6 +19,7 @@ interface Props {
   title: string;
   description: string;
   image?: string;
+  imageAlt?: string;
   noIndex?: boolean;
   type?: 'website' | 'article';
   locale?: Locale;
@@ -30,6 +31,7 @@ const {
   title,
   description,
   image = '/og-configuration-es.png',
+  imageAlt,
   noIndex = false,
   type = 'website',
   locale = localeFromPath(Astro.url.pathname),
@@ -47,6 +49,7 @@ const spanishURL = locale === 'es' ? canonicalURL : translatedURL;
 const localeCopy = sharedCopy[locale];
 const localizedProfile = locale === 'es' ? profileEs : profile;
 const localizedHeadline = localizedProfile.brandLabel;
+const previewAlt = imageAlt ?? `${profile.name} | ${localizedHeadline}`;
 const pageTitle = title === profile.name ? title : `${title} | ${profile.name}`;
 const imageURL = new URL(
   image === '/og-configuration-es.png' && locale === 'en'
@@ -99,12 +102,14 @@ const imageURL = new URL(
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={imageURL} />
+    {
+      imageURL.pathname.endsWith('.jpg') && (
+        <meta property="og:image:type" content="image/jpeg" />
+      )
+    }
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta
-      property="og:image:alt"
-      content={`${profile.name} | ${localizedHeadline}`}
-    />
+    <meta property="og:image:alt" content={previewAlt} />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -112,10 +117,7 @@ const imageURL = new URL(
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={imageURL} />
-    <meta
-      name="twitter:image:alt"
-      content={`${profile.name} | ${localizedHeadline}`}
-    />
+    <meta name="twitter:image:alt" content={previewAlt} />
 
     <!-- JSON-LD -->
     <script

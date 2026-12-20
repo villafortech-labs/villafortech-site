@@ -43,15 +43,15 @@ This renewal preserves Spanish-first routing, the regional ambition and the adop
 
 ## LinkedIn Featured flow
 
-The intended public path is:
+Featured links open the English collection and case studies. Each page links to its Spanish counterpart. The case studies link to the code and the public evidence for their examples.
 
-`LinkedIn Featured → website case study → exact GitHub source`
+| Destination               | English                                                                                     | Spanish                                                                                  |
+| ------------------------- | ------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| EIV                       | [Case study](https://www.villafortech.com/projects/eiv/)                                    | [Caso](https://www.villafortech.com/es/projects/eiv/)                                    |
+| Kubernetes MLOps          | [Case study](https://www.villafortech.com/projects/kubernetes-mlops-platform/)              | [Caso](https://www.villafortech.com/es/projects/kubernetes-mlops-platform/)              |
+| Selected engineering work | [Collection](https://www.villafortech.com/projects/)                                        | [Colección](https://www.villafortech.com/es/projects/)                                   |
+| Fair-ML                   | [Case study](https://www.villafortech.com/projects/fairness-aware-candidate-pre-screening/) | [Caso](https://www.villafortech.com/es/projects/fairness-aware-candidate-pre-screening/) |
 
-Use this case-study URL once the redesigned site is live:
+EIV demonstrates simulated permissions with constructed cases. Its results depend on the interpretations supplied to the verifier. The Kubernetes evidence comes from a local cluster and synthetic traffic. The Fair-ML study uses Census income data and cannot validate hiring decisions.
 
-`https://www.villafortech.com/es/projects/fairness-aware-candidate-pre-screening/`
-
-Recommended Featured copy:
-
-- **Title:** Un flujo auditable para evaluar equidad
-- **Description:** Un caso de estudio que separa ajuste del modelo, selección de políticas, medición reservada y comportamiento del servicio, con evidencia y código que se pueden revisar.
+The four editorial illustrations use paper cutouts to represent the projects. Each has a 1200 × 630 JPEG for sharing and a smaller version for the website. Map them by project slug in `src/data/project-artwork.ts`. The site validator checks that the page and sharing metadata use matching images and localized descriptions.

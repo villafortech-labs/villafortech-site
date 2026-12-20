@@ -1,0 +1,33 @@
+---
+interface Props {
+  artwork: { src: string; small: string; alt: string };
+  thumbnail?: boolean;
+}
+
+const { artwork, thumbnail = false } = Astro.props;
+---
+
+<img
+  class:list={['project-cover', { 'project-cover--thumbnail': thumbnail }]}
+  src={thumbnail ? artwork.small : artwork.src}
+  srcset={`${artwork.small} 640w, ${artwork.src} 1200w`}
+  sizes={thumbnail
+    ? '(max-width: 800px) 100vw, (max-width: 1300px) 28vw, 360px'
+    : '(max-width: 800px) 100vw, (max-width: 1300px) 46vw, 590px'}
+  width="1200"
+  height="630"
+  alt={thumbnail ? '' : artwork.alt}
+  loading={thumbnail ? 'lazy' : 'eager'}
+  fetchpriority={thumbnail ? 'auto' : 'high'}
+  decoding="async"
+/>
+
+<style>
+  .project-cover {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1200 / 630;
+    align-self: center;
+  }
+</style>

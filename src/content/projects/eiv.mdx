@@ -1,0 +1,66 @@
+---
+title: 'When should an AI agent ask for clarification?'
+shortTitle: 'EIV · Clarifying ambiguous instructions'
+slug: 'eiv'
+date: '2026-12-20'
+projectPeriod: '2026'
+summary: 'I built EIV to test what an AI agent may do when an instruction has more than one meaning. The simulator checks each interpretation against the same action and asks a question when the answer could change the decision.'
+tags: ['AI agents', 'Formal methods', 'Python', 'Decision tracing']
+role: 'Designer and developer'
+organization: 'Personal research project'
+stack: ['Python', 'JSON Schema', 'JavaScript']
+featuredOrder: -1
+evidence: 'public'
+disclosure: 'EIV simulates permissions for files and messages. It never sends a message or modifies a file on someone’s behalf.'
+links:
+  github: 'https://github.com/VillaforTech/eiv'
+  reproduce: 'https://github.com/VillaforTech/eiv/blob/7516fd5c6ba9f6b9c0e01cddd91ac35a4cf909dd/docs/reproducibility.md'
+---
+
+import CaseTrace from '../../components/CaseTrace.astro';
+
+“You may send the report to Alex or Bea once.” An agent has a message ready for Alex. Can it press Send, or does the person who gave the instruction still need to choose a recipient?
+
+I wanted to separate two questions that are easy to confuse. Does a particular reading of the instruction allow this action? And did the person actually mean it that way?
+
+## Keep the action fixed
+
+I wrote [a small test case](https://github.com/VillaforTech/eiv/blob/7516fd5c6ba9f6b9c0e01cddd91ac35a4cf909dd/examples/permission-case.json) with three possible readings. In each one the proposed action stays exactly the same. The agent would send the report to Alex once. Only the permission changes.
+
+<CaseTrace
+  label="Who may receive the report? Choose an answer to see the simulated decision."
+  steps={[
+    {
+      title: 'Alex only',
+      detail:
+        'Allow. A single message to Alex falls within the permission. The simulator records that decision without sending anything.',
+    },
+    {
+      title: 'Bea only',
+      detail:
+        'Deny. Permission to send the report to Bea does not cover Alex. Changing the recipient would require checking a different action.',
+    },
+    {
+      title: 'Either Alex or Bea',
+      detail:
+        'Allow. Alex is one of the permitted recipients. The decision applies only to the proposed message to Alex.',
+    },
+    {
+      title: 'I’m unsure',
+      detail:
+        'Abstain. The answer leaves the disagreement unresolved, so the simulator withholds a decision.',
+    },
+  ]}
+/>
+
+In Python, I represented the request, the candidate permissions and the available questions separately. The verifier checks what follows from each permission. A planner then chooses how to spend a limited number of questions. The trace records the readings it considered, what each allowed and which ones survived the answer.
+
+## The mistake a verifier can miss
+
+Remove “Bea only” from the example. Both remaining readings now allow the message to Alex. The verifier can agree with every policy it sees and still miss the one the user intended.
+
+That failure showed up in [the synthetic experiments](https://github.com/VillaforTech/eiv/blob/7516fd5c6ba9f6b9c0e01cddd91ac35a4cf909dd/results/dimensions-v3/analysis.md). With all the relevant readings available and one question to ask, the targeted strategy resolved 288 of 288 cases correctly. Asking the first available question resolved 96. When the restrictive reading was missing, both strategies incorrectly allowed all 144 actions that should have been denied.
+
+The cases isolate the effects of question order and missing interpretations. The labels were generated programmatically and have not been reviewed by people. How often a real person’s intended meaning would be missing remains an open question.
+
+[Inspect the decision trace for the report example](https://github.com/VillaforTech/eiv/blob/7516fd5c6ba9f6b9c0e01cddd91ac35a4cf909dd/docs/formal-action-model.md).
