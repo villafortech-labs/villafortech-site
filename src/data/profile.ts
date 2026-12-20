@@ -152,7 +152,7 @@ export const profile = {
     },
     {
       title: 'Competitive Programming Instructor',
-      organization: 'Competitive Programming Club',
+      organization: 'USFQ Competitive Programming Club',
       period: '2025',
     },
   ],

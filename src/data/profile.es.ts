@@ -162,7 +162,7 @@ export const profile = {
     },
     {
       title: 'Profesor de programación competitiva',
-      organization: 'Club de Programación Competitiva',
+      organization: 'USFQ Competitive Programming Club',
       period: '2025',
     },
   ],
