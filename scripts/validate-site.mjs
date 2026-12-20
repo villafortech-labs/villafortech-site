@@ -264,18 +264,18 @@ function validateSeo(page) {
   page.alternates = parseAlternates(page);
 }
 
-// Sharing images are localized in the initial HTML. The index uses a
-// separate print illustration so its visible heading appears just once.
+// The collection omits the title on-page. Direct links in LinkedIn Projects
+// have a center overlay, so their sharing images leave space for the icon.
 function validateProjectCovers(pages) {
   const routes = [
-    '/projects/',
-    '/projects/eiv/',
-    '/projects/kubernetes-mlops-platform/',
-    '/projects/synthclp/',
-    '/projects/fairness-aware-candidate-pre-screening/',
+    ['/projects/', 'prints'],
+    ['/projects/eiv/', 'link'],
+    ['/projects/kubernetes-mlops-platform/', 'link'],
+    ['/projects/synthclp/', 'link'],
+    ['/projects/fairness-aware-candidate-pre-screening/', 'cover'],
   ];
   const seen = new Set();
-  for (const route of routes) {
+  for (const [route, layout] of routes) {
     let english;
     for (const prefix of ['', '/es']) {
       const path = prefix + route;
@@ -295,7 +295,7 @@ function validateProjectCovers(pages) {
         )?.attributes.get('content');
       const image = meta('og:image');
       const alt = meta('og:image:alt');
-      const collection = route === '/projects/';
+      const collection = layout === 'prints';
       const cover = tags(page.html, 'img').find(({ attributes: a }) =>
         a
           .get('class')
@@ -304,14 +304,21 @@ function validateProjectCovers(pages) {
       )?.attributes;
       const src = cover?.get('src');
       const locale = prefix ? 'es' : 'en';
-      const share = collection
+      const fullSize = collection
         ? `/images/featured/selected-work-${locale}.jpg`
         : src;
-      const small = share?.replace(/\.jpg$/, '-640.jpg');
+      const small = fullSize?.replace(/\.jpg$/, '-640.jpg');
+      const share =
+        layout === 'link'
+          ? fullSize?.replace(`-${locale}.jpg`, `-link-${locale}.jpg`)
+          : fullSize;
       if (
         !src?.startsWith('/images/featured/') ||
         !existsSync(join(distRoot, src)) ||
-        !share?.endsWith(`-${locale}.jpg`) ||
+        !fullSize?.endsWith(`-${locale}.jpg`) ||
+        !share?.endsWith(
+          layout === 'link' ? `-link-${locale}.jpg` : `-${locale}.jpg`,
+        ) ||
         !existsSync(join(distRoot, share)) ||
         !small ||
         !existsSync(join(distRoot, small)) ||

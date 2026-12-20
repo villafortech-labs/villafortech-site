@@ -2,6 +2,8 @@ import type { Locale } from '../i18n';
 
 interface ProjectIllustration {
   file: string;
+  // Some link cards place the external-link icon over the center of the image.
+  insetForLinkIcon?: boolean;
   source?: string;
   en: { alt: string; caption?: string; sourceLabel?: string };
   es: { alt: string; caption?: string; sourceLabel?: string };
@@ -19,6 +21,7 @@ const illustrations: Record<string, ProjectIllustration> = {
   },
   eiv: {
     file: 'eiv-permissions',
+    insetForLinkIcon: true,
     source:
       'https://github.com/VillaforTech/eiv/blob/7516fd5c6ba9f6b9c0e01cddd91ac35a4cf909dd/examples/permission-case.json',
     en: {
@@ -36,6 +39,7 @@ const illustrations: Record<string, ProjectIllustration> = {
   },
   'kubernetes-mlops-platform': {
     file: 'mlops-kubernetes',
+    insetForLinkIcon: true,
     source:
       'https://github.com/VillaforTech/kubernetes-mlops-platform/blob/5633db30604b8e766ccfc90f57d382f5f1acadd0/docs/validation.md',
     en: {
@@ -53,6 +57,7 @@ const illustrations: Record<string, ProjectIllustration> = {
   },
   synthclp: {
     file: 'synthclp-voice',
+    insetForLinkIcon: true,
     source:
       'https://github.com/VillaforTech/SYNTHCLP-research/blob/d770a0b8dad427b51f6ef893eaa213dd6e088d3c/notebooks/phrase_to_participant.ipynb',
     en: {
@@ -90,10 +95,12 @@ const illustrations: Record<string, ProjectIllustration> = {
 export function projectArtwork(slug: string | undefined, locale: Locale) {
   if (!slug || !Object.hasOwn(illustrations, slug)) return;
   const art = illustrations[slug];
-  const base = `/images/featured/${art.file}-${locale}`;
+  const file = `/images/featured/${art.file}`;
+  const base = `${file}-${locale}`;
   return {
     src: `${base}.jpg`,
     small: `${base}-640.jpg`,
+    share: art.insetForLinkIcon ? `${file}-link-${locale}.jpg` : `${base}.jpg`,
     source: art.source,
     ...art[locale],
   };
