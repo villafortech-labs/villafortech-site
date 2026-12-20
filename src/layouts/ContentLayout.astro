@@ -165,7 +165,21 @@ const formattedUpdated = frontmatter.updated
           <p class="case-header__summary">{frontmatter.summary}</p>
         </div>
 
-        {artwork && <ProjectCover artwork={artwork} />}
+        {
+          artwork && (
+            <figure class="case-figure">
+              <ProjectCover artwork={artwork} />
+              {artwork.caption && (
+                <figcaption>
+                  {artwork.caption}{' '}
+                  {artwork.source && artwork.sourceLabel && (
+                    <a href={artwork.source}>{artwork.sourceLabel}</a>
+                  )}
+                </figcaption>
+              )}
+            </figure>
+          )
+        }
 
         <dl class="case-meta">
           <div>
@@ -359,6 +373,25 @@ const formattedUpdated = frontmatter.updated
     font-size: 1.0625rem;
     line-height: 1.65;
     color: var(--leaf);
+  }
+  .case-figure {
+    margin: 0;
+  }
+  .case-figure figcaption {
+    margin-top: 12px;
+    font-size: 0.875rem;
+    line-height: 1.55;
+    color: var(--leaf);
+    text-wrap: pretty;
+  }
+  .case-figure a {
+    display: inline-block;
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+  .case-figure a:hover {
+    color: var(--clay);
   }
   .case-header--illustrated .case-meta {
     grid-column: 1 / -1;

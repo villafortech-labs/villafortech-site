@@ -264,8 +264,8 @@ function validateSeo(page) {
   page.alternates = parseAlternates(page);
 }
 
-// Social crawlers read the initial HTML. The shared image must match the
-// visible cover even when scripts are disabled or the locale changes.
+// Sharing images are localized in the initial HTML. The index uses a
+// separate print illustration so its visible heading appears just once.
 function validateProjectCovers(pages) {
   const routes = [
     '/projects/',
@@ -294,14 +294,30 @@ function validateProjectCovers(pages) {
         )?.attributes.get('content');
       const image = meta('og:image');
       const alt = meta('og:image:alt');
+      const collection = route === '/projects/';
       const cover = tags(page.html, 'img').find(({ attributes: a }) =>
-        a.get('class')?.split(/\s+/).includes('project-cover'),
+        a
+          .get('class')
+          ?.split(/\s+/)
+          .includes(collection ? 'collection-prints' : 'project-cover'),
       )?.attributes;
       const src = cover?.get('src');
+      const locale = prefix ? 'es' : 'en';
+      const share = collection
+        ? `/images/featured/selected-work-${locale}.jpg`
+        : src;
+      const small = share?.replace(/\.jpg$/, '-640.jpg');
       if (
         !src?.startsWith('/images/featured/') ||
         !existsSync(join(distRoot, src)) ||
-        canonicalHref(src) !== image ||
+        !share?.endsWith(`-${locale}.jpg`) ||
+        !existsSync(join(distRoot, share)) ||
+        !small ||
+        !existsSync(join(distRoot, small)) ||
+        (collection
+          ? src !== '/images/featured/project-prints.svg'
+          : cover.get('srcset') !== `${small} 640w, ${src} 1200w`) ||
+        canonicalHref(share) !== image ||
         image !== meta('twitter:image')
       ) {
         report(
@@ -330,11 +346,14 @@ function validateProjectCovers(pages) {
           );
         seen.add(image);
         english = { image, alt };
-      } else if (english?.image !== image || english?.alt === alt) {
+      } else if (
+        english?.image !== image?.replace(/-es\.jpg$/, '-en.jpg') ||
+        english?.alt === alt
+      ) {
         report(
           page.file,
           'project cover',
-          'use the same artwork with localized alternative text',
+          'use localized artwork and alternative text for the same project',
         );
       }
     }

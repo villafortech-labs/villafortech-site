@@ -84,7 +84,18 @@ const evidenceLabel =
         <h1>{copy.heading}</h1>
         <p class="page-hero__deck">{copy.deck}</p>
       </div>
-      {cover && <ProjectCover artwork={cover} />}
+      {
+        cover && (
+          <img
+            class="collection-prints"
+            src="/images/featured/project-prints.svg"
+            alt={cover.alt}
+            width="1200"
+            height="630"
+            fetchpriority="high"
+          />
+        )
+      }
     </div>
   </header>
 
@@ -147,6 +158,10 @@ const evidenceLabel =
     grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr);
     align-items: center;
     gap: clamp(32px, 5vw, 72px);
+  }
+  .collection-prints {
+    width: 100%;
+    height: auto;
   }
   .page-hero--work h1 {
     text-wrap: balance;
