@@ -1,22 +1,24 @@
 import { links } from './links';
 
+const currentRole = {
+  title: 'Ingeniero de Inteligencia Artificial',
+  organization: 'Banco Solidario',
+  employmentType: 'Jornada completa',
+  period: 'Diciembre de 2026 - actualidad',
+  summary: 'Diseño sistemas de IA a escala empresarial en Banco Solidario.',
+  details: [
+    'Defino con el equipo de ingeniería la arquitectura y los lineamientos técnicos para llevar aplicaciones de IA a producción.',
+    'Conecto agentes de IA con datos y servicios del banco mediante componentes reutilizables.',
+  ],
+} as const;
+
 export const profile = {
   name: 'Roberto Villafuerte',
   siteName: 'Roberto Villafuerte',
   headline: 'AI Engineer',
   brandLabel: 'Tecnología desde Latinoamérica',
   location: 'Latinoamérica',
-  currentRole: {
-    title: 'Ingeniero de IA Aplicada',
-    organization: 'COMPUMAX',
-    period: 'Agosto de 2026 - actualidad',
-    summary:
-      'Trabajo en nuevas iniciativas de producto que abarcan IA, sistemas de datos y la arquitectura necesaria para convertirlas en software confiable.',
-    details: [
-      'Traduzco requisitos de producto y negocio en arquitectura, flujos de datos, servicios backend y planes de implementación.',
-      'Desarrollo capacidades iniciales de producto considerando confiabilidad, seguridad, mantenibilidad y escalabilidad desde el diseño.',
-    ],
-  },
+  currentRole,
   introduction:
     'Diseño y construyo sistemas de IA y datos, con énfasis en la arquitectura que los hace confiables, seguros y mantenibles.',
   positioning: {
@@ -83,20 +85,24 @@ export const profile = {
     'Escribo principalmente en español, con materiales técnicos y algunas adaptaciones en inglés. El sector y el producto de una futura empresa siguen abiertos.',
   ],
   experience: [
+    currentRole,
     {
-      title: 'Ingeniero de IA Aplicada',
+      title: 'Ingeniero de IA',
       organization: 'COMPUMAX',
-      period: 'Agosto de 2026 - actualidad',
+      period: 'Agosto de 2026 - diciembre de 2026',
       details: [
-        'Trabajo en nuevas iniciativas de producto que abarcan IA, sistemas de datos y arquitectura de software.',
-        'Traduzco requisitos de producto y negocio en arquitectura, flujos de datos, servicios backend y planes de implementación.',
-        'Desarrollo capacidades iniciales considerando confiabilidad, seguridad, mantenibilidad y escalabilidad desde el diseño.',
+        'Definí flujos de datos y servicios backend para nuevos productos.',
+        'Desarrollé integraciones para el chatbot de soporte y ayudé a revisar la arquitectura y el modelo de datos para la migración de un ERP.',
       ],
     },
     {
-      title: 'Arquitecto Líder de Datos',
+      title: 'Arquitecto de datos',
       organization: 'SaliHub',
       period: 'Febrero de 2026 - junio de 2026',
+      resumeDetails: [
+        'Diseñé la arquitectura de datos de una plataforma de salud preventiva en PostgreSQL sobre AWS, con acceso por rol y aislamiento entre organizaciones.',
+        'Escribí migraciones SQL para auditoría, gestión de consentimientos y reportes.',
+      ],
       details: [
         'Diseñé estructuras en PostgreSQL para una plataforma multitenant de salud preventiva, incluidas migraciones de esquema, políticas de control de acceso, auditabilidad, consentimiento y reportes.',
         'Incorporé verificaciones del estado de la base de datos e infraestructura inicial de pruebas, y desarrollé deduplicación que considera el origen de datos de salud provenientes de múltiples dispositivos.',
@@ -107,6 +113,10 @@ export const profile = {
       title: 'Ingeniero de IA',
       organization: 'COMPUMAX',
       period: 'Diciembre de 2025 - febrero de 2026',
+      resumeDetails: [
+        'Construí un sistema de automatización de soporte con FastAPI, Chatwoot, Qdrant, PostgreSQL/pgvector, Redis y Docker Compose.',
+        'Implementé recuperación de información, enrutamiento, escalamiento humano, registro de eventos y adaptadores internos, con una vía de contingencia de atención humana.',
+      ],
       details: [
         'Construí un stack de automatización de soporte con FastAPI, Chatwoot, Qdrant, PostgreSQL/pgvector, Redis y Docker Compose.',
         'Implementé recuperación de información sobre material de soporte, enrutamiento por intención, escalamiento a una persona, una ruta de respaldo exclusivamente humana, registro de eventos y adaptadores para servicios internos.',
@@ -117,6 +127,10 @@ export const profile = {
       title: 'Pasante de Ingeniería de Aprendizaje Automático',
       organization: 'Datalysis Group',
       period: 'Febrero de 2025 - junio de 2025',
+      resumeDetails: [
+        'Desarrollé pipelines en Python y Mage para preparar datos, generar características, evaluar modelos, predecir, emitir alertas y exportar resultados.',
+        'Integré ingesta y exportación con PostgreSQL, separé predicciones de métricas de evaluación y corregí esquemas, políticas de escritura y documentación.',
+      ],
       details: [
         'Desarrollé componentes de pipelines en Python y Mage para preparación de datos, ingeniería de características, entrenamiento y evaluación de modelos, predicción, alertas y exportación.',
         'Trabajé en flujos de ingesta y exportación con PostgreSQL, manteniendo las predicciones y las métricas de evaluación como salidas separadas.',
@@ -197,8 +211,8 @@ export const profile = {
   proof: [
     {
       label: 'Actual',
-      value: 'COMPUMAX',
-      detail: 'Ingeniero de IA Aplicada',
+      value: currentRole.organization,
+      detail: currentRole.title,
     },
     {
       label: 'Estudios internacionales',
@@ -208,8 +222,7 @@ export const profile = {
     {
       label: 'Hito de plataforma',
       value: 'SaliHub',
-      detail:
-        'Arquitecto Líder de Datos · plataforma destacada en Forbes Ecuador',
+      detail: 'Arquitecto de datos · plataforma destacada en Forbes Ecuador',
     },
     {
       label: 'Reconocimiento',
@@ -217,7 +230,7 @@ export const profile = {
       detail: 'IEEEXtreme 18.0 · IEEE',
     },
   ],
-  lastVerified: '2026-09-08',
+  lastVerified: '2026-12-20',
 } as const;
 
 export default profile;

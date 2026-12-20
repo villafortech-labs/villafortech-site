@@ -15,9 +15,9 @@ const copy = {
     title: 'Resume',
     description:
       'Resume of Roberto Villafuerte, AI Engineer: experience, education, leadership, selected credentials, and technical skills.',
-    eyebrow: 'Resume / Updated September 2026',
+    eyebrow: 'Resume / Updated December 2026',
     printTitle: 'Resume | Roberto Villafuerte',
-    printDate: 'September 8, 2026',
+    printDate: 'December 20, 2026',
     print: 'Print',
     download: 'Download PDF · 1 page',
     experience: 'Experience',
@@ -31,24 +31,6 @@ const copy = {
     projects: 'Selected projects',
     projectCase: 'Case study and code',
     projectSource: 'Code on GitHub',
-    experienceDetails: [
-      [
-        'Translate product and business requirements into architecture, data flows, backend services, and implementation plans.',
-        'Develop AI and data product capabilities with reliability, security, maintainability, and scalability in view.',
-      ],
-      [
-        'Designed PostgreSQL structures and migrations for a multi-tenant health platform, including access controls, consent, auditability, and reporting.',
-        'Added database health checks, initial tests, and source-aware deduplication across devices; documented technical decisions.',
-      ],
-      [
-        'Built a support-automation system with FastAPI, Chatwoot, Qdrant, PostgreSQL/pgvector, Redis, and Docker Compose.',
-        'Implemented retrieval, intent routing, human escalation, logging, and internal adapters, with a human-only fallback.',
-      ],
-      [
-        'Developed Python and Mage pipelines for data preparation, feature engineering, model evaluation, prediction, alerts, and export.',
-        'Integrated PostgreSQL ingestion and export, kept predictions separate from evaluation metrics, and corrected schemas, write policies, and documentation.',
-      ],
-    ],
     educationDetails: [
       'Scholarship recipient. Final semester with capstone project in progress.',
       'Average: 4.83/5.0. MSc-level courses: Engineering of ML Systems, Big Data Platforms, Trustworthy ML, and Software Architectures.',
@@ -74,9 +56,9 @@ const copy = {
     title: 'Currículum',
     description:
       'Currículum de Roberto Villafuerte, AI Engineer: experiencia, formación, liderazgo, credenciales seleccionadas y habilidades técnicas.',
-    eyebrow: 'Currículum / Actualizado en septiembre de 2026',
+    eyebrow: 'Currículum / Actualizado en diciembre de 2026',
     printTitle: 'Currículum | Roberto Villafuerte',
-    printDate: '8 de septiembre de 2026',
+    printDate: '20 de diciembre de 2026',
     print: 'Imprimir',
     download: 'Descargar PDF · 1 página',
     experience: 'Experiencia',
@@ -90,24 +72,6 @@ const copy = {
     projects: 'Proyectos seleccionados',
     projectCase: 'Caso de estudio y código',
     projectSource: 'Código en GitHub',
-    experienceDetails: [
-      [
-        'Traduzco requisitos de producto y negocio en arquitectura, flujos de datos, servicios backend y planes de implementación.',
-        'Desarrollo capacidades de IA y datos considerando confiabilidad, seguridad, mantenibilidad y escalabilidad.',
-      ],
-      [
-        'Diseñé estructuras y migraciones en PostgreSQL para una plataforma multitenant de salud, con controles de acceso, consentimiento, auditabilidad y reportes.',
-        'Incorporé verificaciones de base de datos, pruebas iniciales y deduplicación de datos de múltiples dispositivos; documenté las decisiones técnicas.',
-      ],
-      [
-        'Construí un sistema de automatización de soporte con FastAPI, Chatwoot, Qdrant, PostgreSQL/pgvector, Redis y Docker Compose.',
-        'Implementé recuperación de información, enrutamiento, escalamiento humano, registro de eventos y adaptadores internos, con una vía de contingencia de atención humana.',
-      ],
-      [
-        'Desarrollé pipelines en Python y Mage para preparar datos, generar características, evaluar modelos, predecir, emitir alertas y exportar resultados.',
-        'Integré ingesta y exportación con PostgreSQL, separé predicciones de métricas de evaluación y corregí esquemas, políticas de escritura y documentación.',
-      ],
-    ],
     educationDetails: [
       'Beca de estudios. Último semestre y proyecto integrador en curso.',
       'Promedio: 4,83/5,0. Cursos de maestría: Engineering of ML Systems, Big Data Platforms, Trustworthy ML y Software Architectures.',
@@ -137,7 +101,7 @@ const copy = {
     <div class="resume-print-meta" aria-hidden="true">
       <span>{copy.printTitle}</span>
       <span class="resume-print-meta__update">{copy.eyebrow}</span>
-      <time datetime="2026-09-08">{copy.printDate}</time>
+      <time datetime={profile.lastVerified}>{copy.printDate}</time>
     </div>
 
     <header class="resume-header shell">
@@ -207,12 +171,19 @@ const copy = {
                     <div class="resume-entry__heading">
                       <div>
                         <h3>{item.title}</h3>
-                        <p>{item.organization}</p>
+                        <p>
+                          {item.organization}
+                          {'employmentType' in item &&
+                            ' · ' + item.employmentType}
+                        </p>
                       </div>
                       <time>{item.period}</time>
                     </div>
                     <ul>
-                      {copy.experienceDetails[index].map((detail) => (
+                      {('resumeDetails' in item
+                        ? item.resumeDetails
+                        : item.details
+                      ).map((detail) => (
                         <li>{detail}</li>
                       ))}
                     </ul>

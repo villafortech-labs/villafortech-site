@@ -25,8 +25,18 @@ const RESUMES = [
     label: 'English resume',
     requiredText: [
       'Resume | Roberto Villafuerte',
-      'September 8, 2026',
-      'Resume / Updated September 2026',
+      'December 20, 2026',
+      'AI Engineer',
+      'Banco Solidario',
+      'Full-time',
+      'December 2026 - Present',
+      'COMPUMAX',
+      'August 2026 - December 2026',
+      'Data Architect',
+      'SaliHub',
+      'December 2025 - February 2026',
+      'Datalysis Group',
+      'Resume / Updated December 2026',
       'AI Safety Ecuador',
       'Competitive Programming Instructor',
       'HSK 2',
@@ -52,8 +62,19 @@ const RESUMES = [
     label: 'Spanish resume',
     requiredText: [
       'Currículum | Roberto Villafuerte',
-      '8 de septiembre de 2026',
-      'Currículum / Actualizado en septiembre de 2026',
+      '20 de diciembre de 2026',
+      'Ingeniero de Inteligencia Artificial',
+      'Banco Solidario',
+      'Jornada completa',
+      'Diciembre de 2026 - actualidad',
+      'Ingeniero de IA',
+      'COMPUMAX',
+      'Agosto de 2026 - diciembre de 2026',
+      'Arquitecto de datos',
+      'SaliHub',
+      'Diciembre de 2025 - febrero de 2026',
+      'Datalysis Group',
+      'Currículum / Actualizado en diciembre de 2026',
       'AI Safety Ecuador',
       'Profesor de programación competitiva',
       'Nivel HSK 2',
@@ -135,6 +156,18 @@ function verifyText(text, resume, file) {
   if (normalized.length < 500 || words.length < 80) {
     throw new Error(
       `${file}: extracted output looks empty (${normalized.length} characters, ${words.length} words).`,
+    );
+  }
+
+  if (
+    /August 2026 - Present|Agosto de 2026 - actualidad|Lead Data Architect|Arquitecto líder de datos/i.test(
+      normalized,
+    ) ||
+    (normalized.match(/\bCOMPUMAX\b/g) ?? []).length !== 2 ||
+    (normalized.match(/\b(Present|actualidad)\b/gi) ?? []).length !== 1
+  ) {
+    throw new Error(
+      `${file}: check the current role, COMPUMAX periods and previous titles.`,
     );
   }
 

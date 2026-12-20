@@ -1,22 +1,24 @@
 import { links } from './links';
 
+const currentRole = {
+  title: 'AI Engineer',
+  organization: 'Banco Solidario',
+  employmentType: 'Full-time',
+  period: 'December 2026 - Present',
+  summary: 'I design enterprise-scale AI systems at Banco Solidario.',
+  details: [
+    'Work with the engineering team to define the architecture and technical guidelines for bringing AI applications into production.',
+    'Build reusable components that connect AI agents to the bank’s data and services.',
+  ],
+} as const;
+
 export const profile = {
   name: 'Roberto Villafuerte',
   siteName: 'Roberto Villafuerte',
   headline: 'AI Engineer',
   brandLabel: 'Technology from Latin America',
   location: 'Latin America',
-  currentRole: {
-    title: 'Applied AI Engineer',
-    organization: 'COMPUMAX',
-    period: 'August 2026 - Present',
-    summary:
-      'Working on new product initiatives across AI, data systems, and the architecture required to turn them into reliable software.',
-    details: [
-      'Translate product and business requirements into architecture, data flows, backend services, and implementation plans.',
-      'Develop early product capabilities with reliability, security, maintainability, and scalability in view.',
-    ],
-  },
+  currentRole,
   introduction:
     'I design and build AI and data systems, with an emphasis on the architecture that makes them reliable, secure, and maintainable.',
   positioning: {
@@ -73,20 +75,24 @@ export const profile = {
     'I write mainly in Spanish, with technical material and selected adaptations in English. The sector and product for a future company remain open.',
   ],
   experience: [
+    currentRole,
     {
-      title: 'Applied AI Engineer',
+      title: 'AI Engineer',
       organization: 'COMPUMAX',
-      period: 'August 2026 - Present',
+      period: 'August 2026 - December 2026',
       details: [
-        'Work on new product initiatives spanning AI, data systems, and software architecture.',
-        'Translate product and business requirements into architecture, data flows, backend services, and implementation plans.',
-        'Develop early capabilities with reliability, security, maintainability, and scalability in view.',
+        'Defined data flows and backend services for new products.',
+        'Built integrations for the support chatbot and helped review the architecture and data model for an ERP migration.',
       ],
     },
     {
-      title: 'Lead Data Architect',
+      title: 'Data Architect',
       organization: 'SaliHub',
       period: 'February 2026 - June 2026',
+      resumeDetails: [
+        'Designed the data architecture for a preventive health platform using PostgreSQL on AWS, with role-based access and data isolation across organizations.',
+        'Wrote SQL migrations for auditing, consent management and reporting.',
+      ],
       details: [
         'Designed PostgreSQL structures for a multi-tenant preventive-health platform, including schema migrations, access-control policies, auditability, consent, and reporting.',
         'Added database health checks and test scaffolding, and developed source-aware deduplication for health data arriving from multiple devices.',
@@ -97,6 +103,10 @@ export const profile = {
       title: 'AI Engineer',
       organization: 'COMPUMAX',
       period: 'December 2025 - February 2026',
+      resumeDetails: [
+        'Built a support-automation system with FastAPI, Chatwoot, Qdrant, PostgreSQL/pgvector, Redis, and Docker Compose.',
+        'Implemented retrieval, intent routing, human escalation, logging, and internal adapters, with a human-only fallback.',
+      ],
       details: [
         'Built a support-automation stack with FastAPI, Chatwoot, Qdrant, PostgreSQL/pgvector, Redis, and Docker Compose.',
         'Implemented retrieval over support material, intent routing, human escalation, a human-only fallback, logging, and internal service adapters.',
@@ -107,6 +117,10 @@ export const profile = {
       title: 'Machine Learning Engineer Intern',
       organization: 'Datalysis Group',
       period: 'February 2025 - June 2025',
+      resumeDetails: [
+        'Developed Python and Mage pipelines for data preparation, feature engineering, model evaluation, prediction, alerts, and export.',
+        'Integrated PostgreSQL ingestion and export, kept predictions separate from evaluation metrics, and corrected schemas, write policies, and documentation.',
+      ],
       details: [
         'Developed Python and Mage pipeline components for data preparation, feature engineering, model training and evaluation, prediction, alerts, and export.',
         'Worked on PostgreSQL ingestion and export paths while keeping predictions and evaluation metrics as separate outputs.',
@@ -187,8 +201,8 @@ export const profile = {
   proof: [
     {
       label: 'Current',
-      value: 'COMPUMAX',
-      detail: 'Applied AI Engineer',
+      value: currentRole.organization,
+      detail: currentRole.title,
     },
     {
       label: 'International study',
@@ -198,7 +212,7 @@ export const profile = {
     {
       label: 'Platform milestone',
       value: 'SaliHub',
-      detail: 'Lead Data Architect · platform featured in Forbes Ecuador',
+      detail: 'Data Architect · platform featured in Forbes Ecuador',
     },
     {
       label: 'Recognition',
@@ -206,7 +220,7 @@ export const profile = {
       detail: 'IEEEXtreme 18.0 · IEEE',
     },
   ],
-  lastVerified: '2026-09-08',
+  lastVerified: '2026-12-20',
 } as const;
 
 export default profile;
